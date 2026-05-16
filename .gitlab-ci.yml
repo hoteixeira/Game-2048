@@ -1,0 +1,9 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  script:
+    - docker compose up -d --build --force-recreate
+  only:
+    - main

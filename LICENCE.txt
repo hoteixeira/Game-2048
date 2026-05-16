@@ -1,0 +1,34 @@
+Personal Non-Commercial Software License v1.0
+
+Copyright (c) 2026 Henrique Teixeira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+view, study, and modify the Software for personal, educational, and
+non-commercial purposes only.
+
+The following conditions apply:
+
+1. Commercial use is strictly prohibited.
+   Commercial use includes, but is not limited to:
+   - Selling the Software
+   - Using the Software in paid services
+   - Integrating the Software into commercial products
+   - Offering hosting or SaaS services based on the Software
+   - Internal business or enterprise usage intended for profit
+
+2. Redistribution of modified or unmodified copies must include:
+   - This license file
+   - Attribution to the original author
+
+3. The Software may not be sublicensed or relicensed under different terms.
+
+4. Any commercial licensing requests must be negotiated directly with the author.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

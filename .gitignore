@@ -1,0 +1,15 @@
+.DS_Store
+working_paper.tex
+notebooks/*.png
+backend/venv/
+backend-rust/target/
+venv
+__pycache__
+*.pyc
+*.pth
+node_modules
+dist
+.claude
+.vscode
+backend/data/
+.ipynb_checkpoints

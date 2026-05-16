@@ -1,0 +1,57 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: 2048-rl-backend
+    ports:
+      - "3300:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://app-2048:app-2048@192.168.100.101:3306/app-2048
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+    volumes:
+      - model-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  backend-rust:
+    build:
+      context: ./backend-rust
+      dockerfile: Dockerfile
+    container_name: 2048-rl-backend-rust
+    ports:
+      - "3302:8000"
+    environment:
+      - DATABASE_URL=mysql://app-2048:app-2048@192.168.100.101:3306/app-2048
+      - EXPECTIMAX_DEPTH=${EXPECTIMAX_DEPTH:-3}
+      - RUST_LOG=${RUST_LOG:-backend_2048=info}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: 2048-rl-frontend
+    ports:
+      - "3301:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+      backend-rust:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  model-data:
